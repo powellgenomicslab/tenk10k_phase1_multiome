@@ -1,6 +1,9 @@
 # GWAS summary data format QC
 # This script generates parsed GWAS summary from the original file downloaded from GWAS catalog
 # The parsed file will be further converted to .fst format for coloc analysis
+# by DiseaseTraits/1_process_GWAS.R (or prepare_inputs.R in this example)
+
+import pandas as pd
 
 file_path = './gwas_catalog/gcst/28604730-GCST004748-EFO_0001071.h.tsv.gz'
 

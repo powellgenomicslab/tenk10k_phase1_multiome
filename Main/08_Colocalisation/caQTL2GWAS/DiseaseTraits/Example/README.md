@@ -7,6 +7,7 @@ This example runs colocalisation between Treg caQTLs and rheumatoid arthritis GW
 ```text
 Example/
 ├── README.md
+├── GWAS_catalog_sum_qc.py
 ├── prepare_inputs.R
 ├── coloc.Rmd
 ├── Inputs/
@@ -36,9 +37,21 @@ Example/
 
 `<N>` represents chromosomes 1–22. `Inputs/Processed/` and `Outputs/` are generated when the example runs.
 
+## Workflow
+
+```text
+GWAS Catalog GCST90132223 ──► GWAS_catalog_sum_qc.py ──► GCST90132223_parsed.tsv ───┐
+TenK10K genotype .bim files ──► ../../create_snp_id_map.R ──► snp_id_map.fst ───────┼──► prepare_inputs.R ──► coloc.Rmd ──► Outputs/
+TenK10K caQTL results (Hugging Face) ───────────────────────────────────────────────┘
+```
+
 ## Required inputs
 
-Place the original parsed GWAS statistics, SNP-ID mapping table and cell-type donor counts in `Inputs/Raw/`, as shown above.
+Place the following files in `Inputs/Raw/`, as shown above:
+
+- **`GCST90132223_parsed.tsv`:** RA GWAS summary statistics (Ishigaki et al., 2022) from the [GWAS Catalog](https://www.ebi.ac.uk/gwas/studies/GCST90132223), parsed by `GWAS_catalog_sum_qc.py`. The script is written for `GCST004748`, so set `file_path` and the output path for `GCST90132223` before running it. The parsed file contains `chromosome`, `position`, `snp`, `beta`, `varbeta` and `p_value`.
+- **`snp_id_map.fst`:** created by [`create_snp_id_map.R`](../../create_snp_id_map.R) from the TenK10K genotype PLINK `.bim` files.
+- **`celltype_donors.csv`:** copy [`celltype_donors.csv`](../../celltype_donors.csv).
 
 Additional inputs are available from the [TenK10K multiome dataset](https://huggingface.co/datasets/anglixue/TenK10K_multiome):
 
@@ -66,7 +79,7 @@ The document sources `prepare_inputs.R`, runs colocalisation and compares the re
 
 ## Processing and analysis
 
-The example uses a condensed version of the original scripts for readability, while preserving the processing steps, filtering criteria and analysis settings:
+The example uses a condensed version of the original scripts (`../../process_caQTL.R`, `../1_process_GWAS.R` and `../2_coloc.R`) for readability, while preserving the processing steps, filtering criteria and analysis settings:
 
 - Select caQTL peaks with `qval < 0.05`.
 - Retain single-base variants and prepare effect sizes, effect-size variances and minor allele frequencies.
